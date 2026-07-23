@@ -1,0 +1,15 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and OS metadata
+.idea/
+.vscode/
+.DS_Store
+
+# Temporary and partial downloads
+*.tmp
+*.part
+

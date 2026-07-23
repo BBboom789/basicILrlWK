@@ -1,0 +1,136 @@
+<robot name="my_base" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- 封装变量、常量 -->
+    <!-- PI 值设置精度需要高一些，否则后续车轮翻转量计算时，可能会出现肉眼不能察觉的车轮倾斜，从而导致模型抖动 -->
+    <xacro:property name="PI" value="3.1415926"/>
+
+    <!-- 底盘属性 -->
+    <xacro:property name="base_footprint_radius" value="0.001" /> <!-- base_footprint 半径  -->
+    <xacro:property name="base_link_radius" value="0.3" /> <!-- base_link 半径 -->
+    <xacro:property name="base_link_length" value="0.528" /> <!-- base_link 长 -->
+    <xacro:property name="earth_space" value="0.03" /> <!-- 离地间距 -->
+    <xacro:property name="base_link_m" value="90" /> <!-- 质量  -->
+    <!-- 驱动轮属性 -->
+    <xacro:property name="wheel_radius" value="0.1" /><!-- 半径 -->
+    <xacro:property name="wheel_length" value="0.03" /><!-- 宽度 -->
+    <xacro:property name="wheel_m" value="3" /> <!-- 质量  -->
+    <!-- 支撑轮 -->
+    <!-- 支撑轮属性 -->
+    <xacro:property name="support_wheel_radius" value="0.04823" /> <!-- 支撑轮半径 -->
+    <xacro:property name="support_wheel_m" value="2" /> <!-- 质量  -->
+    <xacro:property name="wheel_x" value="0.18"/>  
+    <xacro:property name="wheel_y" value="0.18"/> 
+
+
+<!--    <material name=Blue>
+     <color rgba= "0 0 1 1"/>
+    </material>   
+
+  <material name=Black>
+     <color rgba= "0 0 0 1"/>
+    </material>  
+
+   <material name=Red>
+     <color rgba= "1 0 0 1"/>
+    </material>  -->
+
+    <link name="base_link">
+      <visual>
+        <geometry>
+          <cylinder radius="${base_link_radius}" length="${base_link_length}" />
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <material name="balck">
+          <color rgba="1 1 1 1" />
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${base_link_radius}" length="${base_link_length}" />
+        </geometry>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+      </collision>
+      <xacro:cylinder_inertial_matrix m="${base_link_m}" r="${base_link_radius}" h="${base_link_length}" />
+    </link>
+
+  <gazebo reference="base_link">
+        <material>Gazebo/Black</material>
+    </gazebo>
+  
+  
+
+
+    <!-- 驱动轮宏实现 -->
+    <xacro:macro name="add_wheels" params="name flag">
+      <link name="${name}_wheel">
+        <visual>
+          <geometry>
+            <cylinder radius="${wheel_radius}" length="${wheel_length}" />
+          </geometry>
+          <origin xyz="0.0 0.0 0.0" rpy="${PI / 2} 0.0 0.0" />
+          <material name="red" />
+        </visual>
+        <collision>
+          <geometry>
+            <cylinder radius="${wheel_radius}" length="${wheel_length}" />
+          </geometry>
+          <origin xyz="0.0 0.0 0.0" rpy="${PI / 2} 0.0 0.0" />
+        </collision>
+        <xacro:cylinder_inertial_matrix m="${wheel_m}" r="${wheel_radius}" h="${wheel_length}" />
+      </link>
+
+      <gazebo reference="${name}_wheel">
+        <material>Gazebo/Red</material>
+      </gazebo>
+
+      <joint name="${name}_wheel_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="${name}_wheel" />
+        <origin xyz="0 ${flag * base_link_radius} ${-(earth_space + base_link_length / 2 - wheel_radius) }" />
+        <axis xyz="0 1 0" />
+      </joint>
+    </xacro:macro>
+
+    <xacro:add_wheels name="left" flag="1" />
+    <xacro:add_wheels name="right" flag="-1" />
+
+
+
+
+    <!-- 支撑轮宏 -->
+    <xacro:macro name="add_support_wheel" params="name flag flag1" >
+      <link name="${name}_wheel">
+        <visual>
+            <geometry>
+                <sphere radius="${support_wheel_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <sphere radius="${support_wheel_radius}" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+        <xacro:sphere_inertial_matrix m="${support_wheel_m}" r="${support_wheel_radius}" />
+      </link>
+
+      <joint name="${name}_wheel2base_link" type="fixed">
+          <parent link="base_link" />
+          <child link="${name}_wheel" />
+          <origin xyz="${flag1 * wheel_x} ${flag * wheel_y} ${-(earth_space + base_link_length / 2 - support_wheel_radius) - 0.01174 }" />
+          <axis xyz="1 1 1" />
+      </joint>
+
+      <gazebo reference="${name}_wheel">
+        <material>Gazebo/Blue</material>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:add_support_wheel name="front_left" flag="1" flag1="1" />
+    <xacro:add_support_wheel name="back_left" flag="-1" flag1="1"/>
+    <xacro:add_support_wheel name="front_right" flag="1" flag1="-1"/>
+    <xacro:add_support_wheel name="back_right" flag="-1" flag1="-1"/>
+
+</robot>
+

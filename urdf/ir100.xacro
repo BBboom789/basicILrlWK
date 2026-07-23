@@ -1,0 +1,208 @@
+<robot name="my_base" xmlns:xacro="http://www.ros.org/wiki/xacro">
+ 
+    <material name="gray">
+        <color rgba="0.75 0.75 0.75 1" />
+    </material>
+    
+    <link name="base_footprint">
+      <visual>
+        <geometry>
+          <sphere radius=0.001 />
+        </geometry>
+      </visual>
+    </link>
+
+     <joint name="base_link2base_footprint" type="fixed">
+      <parent link="base_footprint" />
+      <child link="base_link" />
+      <origin xyz="0 0 0" />
+    </joint>
+
+    <link name="base_link" >
+ <inertial>
+      <origin xyz="0 0 0.185" rpy="1.5707963267949 0 1.5707963267949" />
+      <mass value="77.474" />
+      <inertia ixx="3.26846549663969" ixy="-0.0244315150751735" ixz="0.00286937472831613" iyy="2.55527739370802" iyz="0.0384643723703752" izz="3.82730066331617" />
+ </inertial>
+ <visual>
+     <origin xyz="0 0 0.185" rpy="1.5707963267949 0 1.5707963267949" />
+     <material name="gray"/>
+     <geometry>
+        <mesh filename="package://mrobot_description/meshes/dae/base_link.dae" />
+     </geometry>
+ </visual>
+ <collision>
+      <origin xyz="0 0 0.185" rpy="1.5707963267949 0 1.5707963267949" />
+      <geometry>
+      <mesh filename="package://mrobot_description/meshes/stl/base_link.stl" />
+      </geometry>
+ </collision>
+  </link>
+
+  <link name="left_wheel_link" >
+  <inertial>
+      <mass value="3" />
+      <origin xyz="0 0 0" />
+      <inertia  ixx="0.025" ixy="0" ixz="0" iyy="0.025" iyz="0" izz="0.045" />
+ </inertial>
+ <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/stl/wheel.stl" />
+      </geometry>
+      <material name="black"/>
+ </visual>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+      <origin xyz="0 0.168 0.062" rpy="-1.5707963267949 0.343792057554545 3.14159265358979" />
+      <parent link="base_link" />
+      <child link="left_wheel_link" />
+      <axis xyz="0 0 -1" />
+  </joint>
+
+  <link name="right_wheel_link" >
+  <inertial>
+      <mass value="3" />
+      <origin xyz="0 0 0" />
+      <inertia  ixx="0.025" ixy="0" ixz="0" iyy="0.025" iyz="0" izz="0.045" />
+  </inertial>
+  <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/stl/wheel.stl" />
+      </geometry>
+      <material name="black"/>
+  </visual>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.168 0.062" rpy="1.5707963267949 0.343792057554545 3.14159265358979" />
+    <parent link="base_link" />
+    <child link="right_wheel_link" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0.223 0 0.21" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+  </joint>
+  <!--
+  <link name="camera_link" />
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.32194 0 0.20709" rpy="0 0.2617 0" />
+    <parent link="base_link" />
+    <child link="camera_link" />
+  </joint>
+  --> 
+ 
+  <link name="laser" />
+  <joint name="laser_joint" type="fixed">
+    <origin xyz="0.287 0 0.29154" rpy="3.141592654 0 0" />
+    <parent link="base_link" />
+    <child link="laser" />
+  </joint>
+
+  <link name="left_sonar_link" />
+  <joint name="left_sonsr_joint" type="fixed">
+    <origin xyz="0.31 0.0855 0.344" rpy="0 0 0.313" />
+    <parent link="base_link" />
+    <child link="left_sonar_link" />
+  </joint>
+
+  <link name="right_sonar_link" />
+  <joint name="right_sonar_joint" type="fixed">
+    <origin xyz="0.31 -0.0855  0.344" rpy="0 0 -0.313" />
+    <parent link="base_link" />
+    <child link="right_sonar_link" />
+  </joint>
+
+  <link name="robot_arm_base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="15.405" />
+      <inertia ixx="0.44758" ixy="-0.0076208" ixz="-0.013362" iyy="0.56298" iyz="0.0090726" izz="0.85262" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/dae/robot_arm_base_link.dae" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/stl/robot_arm_base_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_robot_arm_base" type="fixed">
+    <origin xyz="-0.01824123 0 0.57326" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="robot_arm_base_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="enable_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.36432" />
+      <inertia ixx="0.00033616" ixy="-7.1701E-20" ixz="-4.4786E-06" iyy="0.0003401" iyz="1.5994E-19" izz="0.00033659" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/dae/enable_link.dae" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/stl/enable_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_enable" type="fixed">
+    <origin xyz="-0.170121222 0 0" rpy="0 0 1.5708" />
+    <parent link="robot_arm_base_link" />
+    <child link="enable_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+  <link name="emergency_stop_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.37808" />
+      <inertia ixx="0.00033785" ixy="-1.4682E-20" ixz="3.8338E-20" iyy="0.00037693" iyz="1.6193E-19" izz="0.00037284" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/dae/emergency_stop_link.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://mrobot_description/meshes/stl/emergency_stop_link.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint_emergency_stop" type="fixed">
+    <origin xyz="-0.27085 0 0" rpy="0 0 1.5708" />
+    <parent link="robot_arm_base_link" />
+    <child link="emergency_stop_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+
+
+
+</robot>
